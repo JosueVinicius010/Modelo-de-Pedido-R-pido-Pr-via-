@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modelo de Pedido Rápido (Prévia) — WhatsApp Commerce</title>
+  <meta name="description" content="Demonstração conceitual de página de pedidos rápidos no WhatsApp para lanches, confeitarias e mercados de bairro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-warm: #F3EDE3;
+      --ink: #1C1B18;
+      --ink-muted: #5C5952;
+      --ink-soft: #878279;
+      --brand: #C84B24;
+      --brand-dark: #A53B19;
+      --brand-soft: #FDECE6;
+      --whatsapp: #16A34A;
+      --whatsapp-dark: #15803D;
+      --border: #E5DFD5;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 10px rgba(28, 27, 24, 0.05);
+      --shadow-md: 0 12px 28px rgba(28, 27, 24, 0.09);
+      --max-w: 1080px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: 92px;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Fraunces', Georgia, serif;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--brand);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 24px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 6vw, 2.55rem);
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      max-width: 620px;
+    }
+
+    .hero-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .hero-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .hero-step span {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Niche Tabs */
+    .niche-bar {
+      padding: 16px 0 12px;
+    }
+
+    .niche-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+      padding-bottom: 32px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-head h2 {
+      font-size: 1.35rem;
+    }
+
+    .example-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Items List */
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .item-desc {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .item-price {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .item-price small {
+      font-weight: 500;
+      color: var(--ink-soft);
+      font-size: 0.74rem;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .stepper-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-warm);
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .stepper-btn:hover {
+      background: var(--border);
+    }
+
+    .stepper-btn.plus {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .stepper-btn.plus:hover {
+      background: var(--brand-dark);
+    }
+
+    .stepper-qty {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Builder / Order Controls */
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      min-height: 50px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+
+    .rule-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .input-text {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    .input-text:focus {
+      outline: none;
+      border-color: var(--brand);
+      background: var(--surface);
+    }
+
+    .input-help {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      margin-top: 5px;
+    }
+
+    /* Summary Box */
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .summary-empty {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 12px 6px;
+    }
+
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .preview-msg {
+      background: #F1F8F3;
+      border: 1px solid #C6E6D0;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.8rem;
+      color: #1B3B26;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 16px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--whatsapp);
+      color: #FFFFFF;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      color: var(--ink);
+      background: var(--surface-warm);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Sticky Mobile Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      box-shadow: 0 -8px 24px rgba(28, 27, 24, 0.08);
+    }
+
+    .sticky-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-meta strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .sticky-meta span {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .sticky-cta {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--whatsapp);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .hero-steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 36px;
+      }
+
+      .sticky-bar {
+        display: none;
+      }
+
+      .workspace {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+      }
+
+      .panel-sticky {
+        position: sticky;
+        top: 86px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <div class="brand-title">Modelo de Pedido Rápido (Prévia)</div>
+      </div>
+      <span class="demo-pill">Demonstração conceitual</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <span class="hero-kicker">Organização de pedidos no WhatsApp</span>
+          <h1 class="hero-title">Monte o pedido no celular e envie pronto em um toque.</h1>
+          <p class="hero-subtitle">
+            Prévia neutra para apresentar a lojistas de lanches, confeitarias e mercados de bairro como reduzir mensagens repetidas de preço, disponibilidade e entrega.
+          </p>
+        </div>
+        <div class="hero-steps">
+          <div class="hero-step"><span>1</span> Troque o nicho e some itens</div>
+          <div class="hero-step"><span>2</span> Escolha entrega ou retirada</div>
+          <div class="hero-step"><span>3</span> Abra o WhatsApp já formatado</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="niche-bar" aria-label="Troca rápida de nicho">
+      <div class="niche-label">
+        <span>Alternar exemplo de catálogo:</span>
+        <span id="nicheHint">Valores marcados como exemplo fictício</span>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn" role="tab" aria-selected="true" data-niche="lanches">🍔 Lanches</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-niche="confeitaria">🧁 Confeitaria</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-niche="mercado">🛒 Mercado/Cesta</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <!-- Catálogo -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="catalogTitle">Cardápio de Exemplo — Lanches</h2>
+          <span class="example-tag">Preços fictícios (exemplo)</span>
+        </div>
+        <div class="items-list" id="itemsList"></div>
+      </div>
+
+      <!-- Montador -->
+      <aside class="panel panel-sticky" aria-label="Resumo e envio do pedido">
+        <div class="panel-head">
+          <h2>Seu Pedido</h2>
+          <span class="example-tag" id="countBadge">0 itens</span>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Modalidade de atendimento</span>
+          <div class="mode-grid">
+            <button type="button" class="mode-btn" id="modeEstrada" aria-pressed="true">
+              Entrega na estrada
+            </button>
+            <button type="button" class="mode-btn" id="modeRetirada" aria-pressed="false">
+              Retirada no local
+            </button>
+          </div>
+          <div class="rule-box" id="modeRule">
+            <strong>Regra / horário de corte:</strong> sujeito à janela de rota do dia e confirmação da taxa com o lojista (sem taxa oficial fixa nesta prévia).
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="refInput">Ponto de referência / observação (opcional)</label>
+          <input
+            type="text"
+            id="refInput"
+            class="input-text"
+            placeholder="Ex.: em frente ao ponto, sem cebola, troco para 50..."
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="merchantPhone">WhatsApp do lojista (DDD + número — editável na prévia)</label>
+          <input
+            type="tel"
+            id="merchantPhone"
+            class="input-text"
+            placeholder="Ex.: 5592999999999 (deixe vazio para copiar mensagem)"
+            inputmode="numeric"
+          />
+          <div class="input-help">
+            Ao publicar para um cliente real, insira o número dele no formato <code>55DDDNÚMERO</code>. Se ficar vazio, o botão copia ou abre o WhatsApp sem destinatário fixo.
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div id="summaryContent"></div>
+        </div>
+
+        <span class="field-label">Prévia da mensagem para o WhatsApp</span>
+        <div class="preview-msg" id="messagePreview"></div>
+
+        <button type="button" class="btn-whatsapp" id="sendWhatsappBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.93 11.93 0 0 0 5.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.68.97.98-3.59-.24-.37a9.84 9.84 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.83-9.93 9.83z"/>
+          </svg>
+          Enviar pedido no WhatsApp
+        </button>
+
+        <button type="button" class="btn-secondary" id="clearOrderBtn">Limpar quantidades</button>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-card">
+        <strong>Aviso de demonstração conceitual</strong>
+        <p>
+          Este arquivo é uma prévia genérica sem vínculo com empresa real, CNPJ, endereço, avaliações ou tabela oficial. Preços, itens e regras de entrega são meramente ilustrativos para validação comercial.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <div class="sticky-bar" aria-label="Ação rápida do pedido">
+    <div class="sticky-inner">
+      <div class="sticky-meta">
+        <strong id="stickyCount">0 itens • R$ 0,00 (exemplo)</strong>
+        <span id="stickyMode">Entrega na estrada</span>
+      </div>
+      <button type="button" class="sticky-cta" id="stickySendBtn">Enviar no WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const NICHES = {
+      lanches: {
+        title: 'Cardápio de Exemplo — Lanches',
+        items: [
+          { id: 'lanche-1', name: 'X-Salada da Casa', desc: 'Pão, carne, queijo, alface, tomate e molho.', price: 24.00 },
+          { id: 'lanche-2', name: 'Combo Duplo + Batata', desc: 'Dois hambúrgueres, porção média e bebida lata.', price: 39.00 },
+          { id: 'lanche-3', name: 'Salgado Assado (Un.)', desc: 'Opção rápida para lanche da tarde.', price: 9.00 },
+          { id: 'lanche-4', name: 'Bebida Gelada 350ml', desc: 'Refrigerante ou suco conforme estoque.', price: 7.00 }
+        ]
+      },
+      confeitaria: {
+        title: 'Vitrine de Exemplo — Confeitaria',
+        items: [
+          { id: 'conf-1', name: 'Bolo no Pote', desc: 'Camadas cremosas — sabor sob consulta.', price: 16.00 },
+          { id: 'conf-2', name: 'Caixa com 6 Docinhos', desc: 'Seleção tradicional para encomenda.', price: 22.00 },
+          { id: 'conf-3', name: 'Fatia de Torta Especial', desc: 'Porção individual para presente ou café.', price: 18.00 },
+          { id: 'conf-4', name: 'Mini Brownie (Un.)', desc: 'Casquinha crocante e miolo macio.', price: 10.00 }
+        ]
+      },
+      mercado: {
+        title: 'Catálogo de Exemplo — Mercado / Cesta',
+        items: [
+          { id: 'merc-1', name: 'Cesta Básica Reduzida', desc: 'Itens essenciais de despensa (exemplo).', price: 89.00 },
+          { id: 'merc-2', name: 'Kit Café da Manhã', desc: 'Pães, café, leite e manteiga (exemplo).', price: 34.00 },
+          { id: 'merc-3', name: 'Hortifruti Selecionado', desc: 'Sacola mista conforme colheita do dia.', price: 28.00 },
+          { id: 'merc-4', name: 'Água Mineral Galão (Refil)', desc: 'Troca mediante disponibilidade local.', price: 14.00 }
+        ]
+      }
+    };
+
+    const MODES = {
+      estrada: {
+        label: 'Entrega na estrada',
+        rule: '<strong>Regra / horário de corte:</strong> sujeito à janela de rota do dia e confirmação da taxa com o lojista (sem taxa oficial fixa nesta prévia).'
+      },
+      retirada: {
+        label: 'Retirada no local',
+        rule: '<strong>Regra / horário de corte:</strong> retirada combinada após confirmação de preparo ou estoque no WhatsApp.'
+      }
+    };
+
+    let currentNiche = 'lanches';
+    let currentMode = 'estrada';
+    const quantities = {};
+
+    const itemsListEl = document.getElementById('itemsList');
+    const catalogTitleEl = document.getElementById('catalogTitle');
+    const summaryContentEl = document.getElementById('summaryContent');
+    const messagePreviewEl = document.getElementById('messagePreview');
+    const countBadgeEl = document.getElementById('countBadge');
+    const modeRuleEl = document.getElementById('modeRule');
+    const refInputEl = document.getElementById('refInput');
+    const merchantPhoneEl = document.getElementById('merchantPhone');
+    const stickyCountEl = document.getElementById('stickyCount');
+    const stickyModeEl = document.getElementById('stickyMode');
+
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function getSelectedItems() {
+      const result = [];
+      Object.values(NICHES).forEach((niche) => {
+        niche.items.forEach((item) => {
+          const qty = quantities[item.id] || 0;
+          if (qty > 0) {
+            result.push({ ...item, qty, subtotal: qty * item.price });
+          }
+        });
+      });
+      return result;
+    }
+
+    function buildMessage(selected) {
+      const modeLabel = MODES[currentMode].label;
+      const refText = refInputEl.value.trim();
+      const lines = [
+        'Olá! Vim pela prévia de Pedido Rápido e gostaria de confirmar:',
+        `• Modalidade: ${modeLabel}`,
+        ''
+      ];
+
+      if (selected.length === 0) {
+        lines.push('• (Nenhum item somado ainda — selecione + nos itens)');
+      } else {
+        lines.push('Itens (valores de exemplo):');
+        let total = 0;
+        selected.forEach((item) => {
+          total += item.subtotal;
+          lines.push(`- ${item.qty}x ${item.name} (${formatBRL(item.subtotal)})`);
+        });
+        lines.push(`Subtotal exemplo: ${formatBRL(total)} (sujeito à confirmação)`);
+      }
+
+      if (refText) {
+        lines.push(`• Ponto de referência / obs: ${refText}`);
+      }
+
+      lines.push('• Aguardo confirmação de disponibilidade, horário de corte e taxa (se aplicável).');
+      return lines.join('\n');
+    }
+
+    function renderCatalog() {
+      const nicheData = NICHES[currentNiche];
+      catalogTitleEl.textContent = nicheData.title;
+      itemsListEl.innerHTML = '';
+
+      nicheData.items.forEach((item) => {
+        const qty = quantities[item.id] || 0;
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-info">
+            <div class="item-name">${item.name}</div>
+            <div class="item-desc">${item.desc}</div>
+            <div class="item-price">${formatBRL(item.price)} <small>(exemplo)</small></div>
+          </div>
+          <div class="stepper" aria-label="Quantidade de ${item.name}">
+            <button type="button" class="stepper-btn" data-action="dec" data-id="${item.id}" aria-label="Diminuir ${item.name}">−</button>
+            <span class="stepper-qty">${qty}</span>
+            <button type="button" class="stepper-btn plus" data-action="inc" data-id="${item.id}" aria-label="Adicionar ${item.name}">+</button>
+          </div>
+        `;
+        itemsListEl.appendChild(card);
+      });
+    }
+
+    function renderSummary() {
+      const selected = getSelectedItems();
+      const totalQty = selected.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = selected.reduce((acc, item) => acc + item.subtotal, 0);
+
+      countBadgeEl.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'itens'}`;
+      stickyCountEl.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'itens'} • ${formatBRL(totalPrice)} (exemplo)`;
+      stickyModeEl.textContent = MODES[currentMode].label;
+
+      if (selected.length === 0) {
+        summaryContentEl.innerHTML = '<div class="summary-empty">Use os botões <strong>+</strong> ao lado para montar um pedido de exemplo.</div>';
+      } else {
+        const rows = selected.map((item) => `
+          <li class="summary-row">
+            <span>${item.qty}x ${item.name}</span>
+            <strong>${formatBRL(item.subtotal)}</strong>
+          </li>
+        `).join('');
+
+        summaryContentEl.innerHTML = `
+          <ul class="summary-list">${rows}</ul>
+          <div class="summary-total">
+            <span>Subtotal (exemplo)</span>
+            <span>${formatBRL(totalPrice)}</span>
+          </div>
+        `;
+      }
+
+      messagePreviewEl.textContent = buildMessage(selected);
+    }
+
+    function openWhatsApp() {
+      const selected = getSelectedItems();
+      const text = encodeURIComponent(buildMessage(selected));
+      const digits = (merchantPhoneEl.value || '').replace(/\D/g, '');
+      const url = digits.length >= 10
+        ? `https://wa.me/${digits}?text=${text}`
+        : `https://wa.me/?text=${text}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentNiche = btn.dataset.niche;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        renderCatalog();
+      });
+    });
+
+    // Stepper delegation
+    itemsListEl.addEventListener('click', (event) => {
+      const btn = event.target.closest('.stepper-btn');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      const current = quantities[id] || 0;
+      quantities[id] = action === 'inc' ? current + 1 : Math.max(0, current - 1);
+      renderCatalog();
+      renderSummary();
+    });
+
+    // Mode toggle
+    const modeEstradaBtn = document.getElementById('modeEstrada');
+    const modeRetiradaBtn = document.getElementById('modeRetirada');
+
+    function setMode(mode) {
+      currentMode = mode;
+      modeEstradaBtn.setAttribute('aria-pressed', mode === 'estrada' ? 'true' : 'false');
+      modeRetiradaBtn.setAttribute('aria-pressed', mode === 'retirada' ? 'true' : 'false');
+      modeRuleEl.innerHTML = MODES[mode].rule;
+      renderSummary();
+    }
+
+    modeEstradaBtn.addEventListener('click', () => setMode('estrada'));
+    modeRetiradaBtn.addEventListener('click', () => setMode('retirada'));
+
+    refInputEl.addEventListener('input', renderSummary);
+
+    document.getElementById('clearOrderBtn').addEventListener('click', () => {
+      Object.keys(quantities).forEach((k) => delete quantities[k]);
+      refInputEl.value = '';
+      renderCatalog();
+      renderSummary();
+    });
+
+    document.getElementById('sendWhatsappBtn').addEventListener('click', openWhatsApp);
+    document.getElementById('stickySendBtn').addEventListener('click', openWhatsApp);
+
+    // Init
+    setMode('estrada');
+    renderCatalog();
+    renderSummary();
+  </script>
+</body>
+</html>
