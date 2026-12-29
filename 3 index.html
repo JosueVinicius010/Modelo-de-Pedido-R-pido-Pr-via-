@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedido pronto no WhatsApp | Demonstração</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F6F1;--card:#fff;--ink:#14261D;--mut:#55665C;--line:#D9E2DA;--green:#0F6B47;--yellow:#FFC93C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:96px}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+header{background:var(--green);color:#fff;padding:32px 16px 72px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:clamp(2rem,9vw,3rem);margin-bottom:10px}
+header p{opacity:.9}
+main{max-width:640px;margin:-44px auto 0;padding:0 16px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+button{font:inherit;color:inherit;cursor:pointer;transition:transform .12s,background .2s}
+button:active{transform:scale(.93)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.tab{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;font-weight:700;font-size:.85rem}
+.tab span{display:block;font-size:1.5rem}
+.tab[aria-pressed=true],.mode[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow)}
+h2{font-size:1.4rem;margin:24px 0 10px}
+.list{background:var(--card);border-radius:18px;padding:0 14px;border:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.info{flex:1}
+.info small{display:block;color:var(--mut)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);font-size:1.3rem}
+.qty button.add{background:var(--green);color:#fff}
+.qty b{min-width:18px;text-align:center}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode,input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+input{width:100%;padding:0 12px;margin-top:8px;font:inherit}
+.msg{background:#DCF8C6;color:#14261D;border-radius:16px 16px 4px 16px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:.9rem}
+details{margin:14px 0;color:var(--mut);font-size:.9rem}
+footer{color:var(--mut);font-size:.82rem;text-align:center;margin-top:24px}
+.bar{position:fixed;inset:auto 0 0;background:var(--ink);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.send{background:#25D366;color:#06281A;border:0;border-radius:12px;padding:13px 18px;font-weight:700}
+.bump{animation:bump .35s}
+.pop{display:inline-block;animation:bump .3s}
+.enter{animation:in .25s}
+@keyframes bump{50%{transform:scale(1.15)}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Seu cliente escolhe. O pedido chega pronto.</h1>
+  <p>Toque no + e veja a mensagem que chegaria no seu WhatsApp.</p>
+</div></header>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <h2 id="title"></h2>
+  <div class="list" id="list"></div>
+  <h2>Como vai receber?</h2>
+  <div class="modes">
+    <button class="mode" data-m="Entrega na estrada" aria-pressed="true">Entrega na estrada</button>
+    <button class="mode" data-m="Retirada no local" aria-pressed="false">Retirada no local</button>
+  </div>
+  <input id="ref" aria-label="Ponto de referência ou observação" placeholder="Ponto de referência ou observação">
+  <h2>Mensagem do pedido</h2>
+  <div class="msg" id="msg"></div>
+  <details>
+    <summary>Testar no seu WhatsApp</summary>
+    <input id="phone" type="tel" aria-label="Seu WhatsApp com DDD" placeholder="Seu número com DDD">
+  </details>
+  <footer>Demonstração. Itens e preços são só exemplos.</footer>
+</main>
+<div class="bar"><div class="wrap">
+  <div id="total" aria-live="polite"></div>
+  <button class="send" id="send">Enviar pedido</button>
+</div></div>
+<script>
+const N={
+pizzaria:['🍕','Pizzaria',[['Pizza Calabresa G','8 fatias',48],['Pizza Frango com Catupiry G','8 fatias',52],['Pizza Meio a Meio G','Escolha 2 sabores',55],['Refrigerante 2L','Gelado',14]]],
+lanches:['🍔','Lanches',[['X-Salada','Carne, queijo e salada',18],['Combo Duplo','2 lanches e batata',39],['Salgado assado','Unidade',9],['Refrigerante lata','350 ml',6]]],
+acai:['🍧','Açaí',[['Açaí 300 ml','2 acompanhamentos',14],['Açaí 500 ml','3 acompanhamentos',20],['Açaí 700 ml','4 acompanhamentos',27],['Adicional extra','Leite em pó, granola…',3]]],
+marmita:['🍛','Marmitas',[['Marmita P','Prato do dia',15],['Marmita G','Prato do dia reforçado',22],['Porção de carne','Extra',10],['Suco 500 ml','Sabor do dia',8]]],
+confeitaria:['🧁','Confeitaria',[['Bolo no pote','Sabor a combinar',12],['6 docinhos','Para encomenda',18],['Fatia de torta','Individual',15],['Bolo de 1 kg','Sob encomenda',65]]],
+mercado:['🛒','Mercado',[['Cesta básica','Itens essenciais',89],['Kit café','Pão, café, leite',34],['Sacola de verduras','Do dia',28],['Galão de água','Refil 20 L',14]]]
+};
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const asked=new URLSearchParams(location.search).get('n');
+let niche=Object.hasOwn(N,asked)?asked:'pizzaria',mode='Entrega na estrada',q={};
+
+function sel(){return N[niche][2].map((x,i)=>({n:x[0],q:q[i]||0,s:(q[i]||0)*x[2]})).filter(x=>x.q)}
+function text(){
+  const s=sel(),t=s.reduce((a,x)=>a+x.s,0),r=$('ref').value.trim();
+  return ['Olá! Quero fazer um pedido (teste):','',
+    ...(s.length?s.map(x=>`${x.q}x ${x.n}: ${brl(x.s)}`):['(escolha os itens no +)']),
+    '',`Total: ${brl(t)}`,mode,...(r?['Referência/obs: '+r]:[])].join('\n');
+}
+function update(bump){
+  const s=sel(),c=s.reduce((a,x)=>a+x.q,0),t=s.reduce((a,x)=>a+x.s,0);
+  $('total').innerHTML=`<b>${brl(t)}</b><br><small>${c} ${c===1?'item':'itens'}</small>`;
+  $('msg').textContent=text();
+  if(bump){const e=$('total');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+}
+function list(){
+  $('title').textContent='Cardápio: '+N[niche][1];
+  $('list').innerHTML=N[niche][2].map((x,i)=>`<div class="item"><div class="info"><b>${x[0]}</b><small>${x[1]}</small>${brl(x[2])}</div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Tirar ${x[0]}">−</button><b id="q${i}">${q[i]||0}</b><button class="add" data-i="${i}" data-d="1" aria-label="Adicionar ${x[0]}">+</button></div></div>`).join('');
+  const l=$('list');l.classList.remove('enter');void l.offsetWidth;l.classList.add('enter');
+}
+$('tabs').innerHTML=Object.entries(N).map(([k,v])=>`<button class="tab" data-k="${k}" aria-pressed="${k===niche}"><span>${v[0]}</span>${v[1]}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;niche=b.dataset.k;q={};
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));list();update()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;
+  q[i]=Math.max(0,(q[i]||0)+Number(b.dataset.d));const n=$('q'+i);n.textContent=q[i];
+  n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');update(true)};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.m;
+  document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));update()});
+$('ref').oninput=()=>update();
+$('send').onclick=()=>{
+  if(!sel().length){$('list').scrollIntoView({behavior:'smooth',block:'center'});return}
+  let d=$('phone').value.replace(/\D/g,'');
+  if(d.length===10||d.length===11)d='55'+d;
+  window.open(`https://wa.me/${d.length>=12?d:''}?text=${encodeURIComponent(text())}`,'_blank','noopener');
+};
+list();update();
+</script>
+</body>
+</html>
